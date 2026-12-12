@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "startedAt": "2026-08-19",
-  "updatedAt": "2026-12-12T04:16:14.488Z",
+  "updatedAt": "2026-12-12T04:27:14.937Z",
   "components": [
     {
       "id": "console",
@@ -9,7 +9,7 @@
       "desc": "대시보드 · API",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 705,
+      "latencyMs": 540,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -26,7 +26,7 @@
       "desc": "웹호스팅 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 689,
+      "latencyMs": 804,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -43,7 +43,7 @@
       "desc": "클라우드 VM 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 777,
+      "latencyMs": 644,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -60,7 +60,7 @@
       "desc": "도메인 등록 · DNS",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 919,
+      "latencyMs": 843,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -719,8 +719,8 @@
         "fails": {}
       },
       "2026-12-12": {
-        "ok": 34,
-        "total": 34,
+        "ok": 45,
+        "total": 45,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -1353,8 +1353,8 @@
         "fails": {}
       },
       "2026-12-12": {
-        "ok": 34,
-        "total": 34,
+        "ok": 45,
+        "total": 45,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -1989,8 +1989,8 @@
         "fails": {}
       },
       "2026-12-12": {
-        "ok": 34,
-        "total": 34,
+        "ok": 45,
+        "total": 45,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -2633,8 +2633,8 @@
         "fails": {}
       },
       "2026-12-12": {
-        "ok": 34,
-        "total": 34,
+        "ok": 45,
+        "total": 45,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -3279,8 +3279,8 @@
         "fails": {}
       },
       "2026-12-12": {
-        "ok": 34,
-        "total": 34,
+        "ok": 45,
+        "total": 45,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
