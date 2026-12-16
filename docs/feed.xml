@@ -11,7 +11,8 @@
       <guid isPermaLink="false">https://status.egghosting.com/#auto-console-2026-11-16T18:20:43.094Z</guid>
       <pubDate>Tue, 17 Nov 2026 01:58:13 GMT</pubDate>
       <description>investigating: 관리 콘솔이 30분째 응답하지 않고 있습니다. 확인된 증상은 HTTP 503입니다. 에그호스팅 밖에서 하는 자동 점검에서 감지했습니다.
-resolved: 관리 콘솔이 정상 응답을 재개했습니다. 약 458분 동안 응답하지 않았습니다.</description>
+resolved: 관리 콘솔이 정상 응답을 재개했습니다. 약 458분 동안 응답하지 않았습니다.
+resolved: 서버 내부 작업 중 발생한 문제로 관리 콘솔이 응답하지 못했습니다. 확인된 장애 시간은 오전 3시 20분부터 4시 10분까지이며, 정확한 복구 시각은 기록되지 않았습니다. 위에 적힌 약 458분은 실제 장애 시간보다 깁니다. 같은 날 원인을 고쳐 반영했고, 이후 같은 장애는 기록되지 않았습니다. 이용에 불편을 드려 죄송합니다.</description>
     </item>
     <item>
       <title>도메인 응답 없음</title>
@@ -19,7 +20,8 @@ resolved: 관리 콘솔이 정상 응답을 재개했습니다. 약 458분 동�
       <guid isPermaLink="false">https://status.egghosting.com/#auto-domain-2026-11-16T18:20:43.094Z</guid>
       <pubDate>Tue, 17 Nov 2026 01:58:13 GMT</pubDate>
       <description>investigating: 도메인이 30분째 응답하지 않고 있습니다. 확인된 증상은 응답 시간 초과입니다. 에그호스팅 밖에서 하는 자동 점검에서 감지했습니다.
-resolved: 도메인이 정상 응답을 재개했습니다. 약 458분 동안 응답하지 않았습니다.</description>
+resolved: 도메인이 정상 응답을 재개했습니다. 약 458분 동안 응답하지 않았습니다.
+resolved: 서버 내부 작업 중 발생한 문제로 에그도메인에 접속되지 않았습니다. 확인된 장애 시간은 오전 3시 20분부터 4시 10분까지이며, 정확한 복구 시각은 기록되지 않았습니다. 위에 적힌 약 458분은 실제 장애 시간보다 깁니다. 같은 날 원인을 고쳐 반영했고, 이후 같은 장애는 기록되지 않았습니다. 이용에 불편을 드려 죄송합니다.</description>
     </item>
     <item>
       <title>로그인 응답 없음</title>
@@ -27,7 +29,8 @@ resolved: 도메인이 정상 응답을 재개했습니다. 약 458분 동안 �
       <guid isPermaLink="false">https://status.egghosting.com/#auto-login-2026-11-16T18:20:43.094Z</guid>
       <pubDate>Tue, 17 Nov 2026 01:58:13 GMT</pubDate>
       <description>investigating: 로그인이 30분째 응답하지 않고 있습니다. 확인된 증상은 응답 시간 초과입니다. 에그호스팅 밖에서 하는 자동 점검에서 감지했습니다.
-resolved: 로그인이 정상 응답을 재개했습니다. 약 458분 동안 응답하지 않았습니다.</description>
+resolved: 로그인이 정상 응답을 재개했습니다. 약 458분 동안 응답하지 않았습니다.
+resolved: 서버 내부 작업 중 발생한 문제로 LD PASS 로그인을 이용할 수 없었습니다. 확인된 장애 시간은 오전 3시 20분부터 4시 10분까지이며, 정확한 복구 시각은 기록되지 않았습니다. 위에 적힌 약 458분은 실제 장애 시간보다 깁니다. 같은 날 원인을 고쳐 반영했고, 이후 같은 장애는 기록되지 않았습니다. 이용에 불편을 드려 죄송합니다.</description>
     </item>
     <item>
       <title>도메인 응답 없음</title>
