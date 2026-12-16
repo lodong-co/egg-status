@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인시던트 기록 — 에그호스팅 서비스 상태</title>
+<meta name="description" content="에그호스팅의 지난 인시던트를 달별로 모았습니다. 에그호스팅 인프라 외부에서 측정합니다.">
+<link rel="alternate" type="application/rss+xml" title="에그호스팅 서비스 상태" href="../feed.xml">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="stylesheet" href="../common.css">
+<style>
+  /* 제목 줄. 왼쪽은 제목, 오른쪽은 석 달씩 넘기는 화살표와 컴포넌트 고르기. */
+  .h-head{display:flex;align-items:center;justify-content:space-between;gap:14px;
+    flex-wrap:wrap;margin-bottom:22px}
+  .h-title{font-size:17px;font-weight:650;letter-spacing:-.01em;margin:0}
+  .h-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+
+  .pager{display:inline-flex;align-items:center;gap:4px;font-size:13px;
+    font-variant-numeric:tabular-nums}
+  .pager a,.pager span.off{display:inline-flex;align-items:center;justify-content:center;
+    width:28px;height:28px;border:1px solid var(--line);border-radius:6px;
+    background:var(--surface);color:var(--fg);text-decoration:none;font-size:13px}
+  .pager a:hover{border-color:var(--faint)}
+  .pager span.off{color:var(--faint);opacity:.5}
+  .pager .range{min-width:150px;text-align:center;color:var(--muted);padding:0 6px}
+
+  .filter{height:30px;border:1px solid var(--line);border-radius:6px;background:var(--surface);
+    color:var(--fg);font:inherit;font-size:12.5px;padding:0 8px}
+
+  /* 한 달 */
+  .month{border:1px solid var(--line);background:var(--surface);border-radius:10px;
+    padding:18px 20px;margin-bottom:16px}
+  .month-name{font-size:14.5px;font-weight:650;margin:0 0 4px}
+  .none{font-size:13px;color:var(--faint);margin:8px 0 0}
+
+  /* 인시던트 한 건. 접힌 상태에서는 제목, 마지막 안내 한 줄, 기간만 보인다. */
+  .inc{border-top:1px solid var(--line-soft);padding:13px 0 12px}
+  .inc:first-of-type{border-top:0}
+  .inc summary{list-style:none;cursor:pointer}
+  .inc summary::-webkit-details-marker{display:none}
+  .inc-title{font-size:14px;font-weight:600;letter-spacing:-.005em;margin-bottom:4px}
+  .inc summary:hover .inc-title .t{text-decoration:underline}
+  .inc-sum{font-size:13px;color:var(--muted);line-height:1.6;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .inc[open] .inc-sum{display:none}
+  .inc-when{font-size:12px;color:var(--faint);margin-top:4px;font-variant-numeric:tabular-nums}
+  .inc-badge{display:inline-block;margin-right:7px;padding:1px 7px;border-radius:10px;
+    font-size:11.5px;font-weight:700;letter-spacing:0;vertical-align:1px;
+    color:var(--major);background:color-mix(in srgb,var(--major) 13%,transparent)}
+  .inc-badge.partial{color:var(--partial);background:color-mix(in srgb,var(--partial) 13%,transparent)}
+  .inc-badge.degraded{color:var(--degraded);background:color-mix(in srgb,var(--degraded) 15%,transparent)}
+  .inc-badge.minor{color:var(--minor);background:color-mix(in srgb,var(--minor) 14%,transparent)}
+  .inc-comps{font-size:12px;color:var(--muted);margin-top:10px}
+  .inc-updates{margin:10px 0 0;padding:0;list-style:none}
+  .inc-updates li{padding:6px 0 6px 13px;border-left:2px solid var(--line);font-size:13px;line-height:1.65}
+  .inc-updates b{font-weight:600;font-size:12.5px;margin-right:7px}
+  .inc-updates time{color:var(--faint);font-size:12px;display:block;margin-top:2px;
+    font-variant-numeric:tabular-nums}
+  .inc:target .inc-title .t,.inc.hl .inc-title .t{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+
+  .more{margin-top:8px;border:0;background:none;padding:4px 0;font:inherit;font-size:12.5px;
+    color:var(--accent);cursor:pointer}
+  .more:hover{text-decoration:underline}
+
+  .cap{margin:18px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+
+  .inc summary:focus-visible,.pager a:focus-visible,.more:focus-visible,.filter:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+  @media (max-width:640px){
+    .month{padding:16px 14px}
+    .pager .range{min-width:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-site" id="back" href="https://egghosting.com" title="돌아가기">
+    <span class="arrow" aria-hidden="true">←</span><span id="backText">에그호스팅으로 돌아가기</span>
+  </a>
+
+  <header>
+    <div class="brand">
+      <a href="https://egghosting.com" title="에그호스팅">
+        <img class="logo-light" src="../logo-light.png" alt="에그호스팅" width="320" height="81">
+        <img class="logo-dark" src="../logo-dark.png" alt="에그호스팅" width="320" height="81">
+      </a>
+      <h1>서비스 상태</h1>
+    </div>
+    <div class="subscribe">
+      <button class="sub-btn" id="subBtn" aria-expanded="false">알림 받기</button>
+      <div class="sub-panel" id="subPanel">
+        <p>RSS 리더에 아래 주소를 등록하면 인시던트가 올라올 때 알림을 받을 수 있습니다.</p>
+        <a href="../feed.xml" id="feedLink">RSS 피드 열기</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- status.claude.com/history 의 Incidents | Uptime 자리. -->
+  <nav class="tabs">
+    <a href="./" class="on" aria-current="page">인시던트</a>
+    <a href="../uptime/">가동률</a>
+  </nav>
+
+  <div class="h-head">
+    <h2 class="h-title">인시던트 기록</h2>
+    <div class="h-tools">
+      <label for="compFilter" class="sr" style="position:absolute;left:-9999px">컴포넌트</label>
+      <select id="compFilter" class="filter">
+        <option value="">모든 컴포넌트</option>
+      </select>
+      <nav class="pager" aria-label="기간">
+        <span id="newer"></span>
+        <span class="range" id="range">—</span>
+        <span id="older"></span>
+      </nav>
+    </div>
+  </div>
+
+  <div id="months"><p class="cap">불러오는 중</p></div>
+
+  <p class="cap" id="cap">석 달씩 보여 줍니다. 인시던트를 누르면 진행 과정이 펼쳐집니다.</p>
+
+  <p class="back"><a href="../">← 현재 상태</a></p>
+
+  <footer>
+    <p id="checked">—</p>
+    <p id="meta">점검은 에그호스팅 인프라 외부에서 수행됩니다</p>
+    <p class="foot-links">
+      <a href="https://egghosting.com">에그호스팅</a>
+      <a href="https://egghosting.com/support">문의하기</a>
+      <a href="../feed.xml">RSS</a>
+    </p>
+  </footer>
+</div>
+
+<div id="tip" role="tooltip"></div>
+
+<script src="../common.js"></script>
+<script>
+/* 한 화면에 몇 달. status.claude.com/history 와 같이 석 달. */
+const MONTHS = 3;
+/* 한 달에 처음부터 펼쳐 둘 인시던트 수. 넘으면 「모두 보기」로 접는다. */
+const SHOW_FIRST = 3;
+
+const INC_STAGE = { investigating: '원인 확인 중', identified: '원인 파악', monitoring: '경과 관찰', resolved: '해결' };
+const INC_IMPACT = { major: '전체 장애', partial: '부분 장애', minor: '일부 기능', degraded: '성능 저하' };
+
+let STATE = null;
+let INCIDENTS = [];
+
+const pad = (n) => String(n).padStart(2, '0');
+const ym = (y, m) => y * 12 + (m - 1);
+const fromYm = (t) => ({ y: Math.floor(t / 12), m: (t % 12) + 1 });
+
+function thisMonth() {
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  return ym(k.getUTCFullYear(), k.getUTCMonth() + 1);
+}
+
+/** 주소의 ?page=N. 1 이 이번 달을 포함한 최근 석 달이다. */
+function currentPage() {
+  const n = Number(new URLSearchParams(location.search).get('page'));
+  return Number.isInteger(n) && n >= 1 ? n : 1;
+}
+
+function currentFilter() {
+  return new URLSearchParams(location.search).get('component') || '';
+}
+
+function hrefFor(page, comp) {
+  const q = new URLSearchParams();
+  if (page > 1) q.set('page', String(page));
+  if (comp) q.set('component', comp);
+  const s = q.toString();
+  return './' + (s ? '?' + s : '');
+}
+
+/**
+ * 가장 오래된 달. 측정을 시작한 달과 가장 이른 인시던트 중 이른 쪽이다.
+ * 그보다 앞으로는 넘기지 않는다. 기록이 없는 달을 끝없이 넘기게 두면 고장 난 화면처럼 보인다.
+ */
+function oldestMonth() {
+  let t = thisMonth();
+  if (STATE && STATE.startedAt) {
+    t = Math.min(t, ym(Number(STATE.startedAt.slice(0, 4)), Number(STATE.startedAt.slice(5, 7))));
+  }
+  for (const inc of INCIDENTS) {
+    const k = kst(inc.startedAt).key;
+    t = Math.min(t, ym(Number(k.slice(0, 4)), Number(k.slice(5, 7))));
+  }
+  return t;
+}
+
+/** 12월 2일 14:03 ~ 14:40 KST. 날을 넘기면 뒤쪽 날짜도 적는다. */
+function whenText(inc) {
+  const a = kst(inc.startedAt);
+  const md = (k) => `${Number(k.key.slice(5, 7))}월 ${Number(k.key.slice(8, 10))}일`;
+  if (!inc.resolvedAt) return `${md(a)} ${a.time} KST 부터 진행 중`;
+  const b = kst(inc.resolvedAt);
+  return a.key === b.key
+    ? `${md(a)} ${a.time} ~ ${b.time} KST`
+    : `${md(a)} ${a.time} ~ ${md(b)} ${b.time} KST`;
+}
+
+function sortedUpdates(inc) {
+  return [...(inc.updates || [])].sort((a, b) => String(b.at).localeCompare(String(a.at)));
+}
+
+function incidentHtml(inc, compNames, hidden) {
+  const ups = sortedUpdates(inc);
+  const latest = ups[0];
+  const badge = INC_IMPACT[inc.impact]
+    ? `<span class="inc-badge ${esc(inc.impact)}">${esc(INC_IMPACT[inc.impact])}</span>` : '';
+  const comps = (inc.components || []).map((id) => compNames[id] || id);
+  const items = ups.map((u) => `<li>
+      <b>${esc(INC_STAGE[u.status] || u.status || '')}</b>${esc(u.body || '')}
+      <time>${esc(fmtKst(u.at))}</time></li>`).join('');
+  const anchor = 'inc-' + String(inc.id || inc.startedAt).replace(/[^a-zA-Z0-9_-]/g, '-');
+  return `<details class="inc" id="${esc(anchor)}"${hidden ? ' hidden data-more' : ''}>
+    <summary>
+      <div class="inc-title">${badge}<span class="t">${esc(inc.title)}</span></div>
+      ${latest ? `<div class="inc-sum">${esc(latest.body || '')}</div>` : ''}
+      <div class="inc-when">${esc(whenText(inc))}</div>
+    </summary>
+    ${comps.length ? `<div class="inc-comps">영향받은 컴포넌트: ${esc(comps.join(', '))}</div>` : ''}
+    <ul class="inc-updates">${items}</ul>
+  </details>`;
+}
+
+function render() {
+  const page = currentPage();
+  const comp = currentFilter();
+  const top = thisMonth() - (page - 1) * MONTHS;
+  const oldest = oldestMonth();
+  const compNames = Object.fromEntries((STATE.components || []).map((c) => [c.id, c.name]));
+
+  const months = [];
+  for (let i = 0; i < MONTHS; i += 1) {
+    const t = top - i;
+    if (t < oldest) break;
+    months.push(t);
+  }
+
+  const list = INCIDENTS
+    .filter((inc) => !comp || (inc.components || []).includes(comp))
+    .sort((a, b) => String(b.startedAt).localeCompare(String(a.startedAt)));
+
+  document.getElementById('months').innerHTML = months.length === 0
+    ? '<p class="cap">이 기간에는 기록이 없습니다.</p>'
+    : months.map((t) => {
+      const { y, m } = fromYm(t);
+      const key = `${y}-${pad(m)}`;
+      const incs = list.filter((inc) => kst(inc.startedAt).key.slice(0, 7) === key);
+      const body = incs.length === 0
+        ? '<p class="none">보고된 인시던트가 없습니다.</p>'
+        : incs.map((inc, i) => incidentHtml(inc, compNames, i >= SHOW_FIRST)).join('')
+          + (incs.length > SHOW_FIRST
+            ? `<button class="more" type="button">인시던트 ${incs.length}건 모두 보기</button>` : '');
+      return `<section class="month">
+        <h3 class="month-name">${y}년 ${m}월</h3>
+        ${body}
+      </section>`;
+    }).join('');
+
+  /* 기간 표시와 화살표. 왼쪽이 최근, 오른쪽이 과거다. */
+  const first = fromYm(months.length ? months[months.length - 1] : top);
+  const last = fromYm(months.length ? months[0] : top);
+  document.getElementById('range').textContent = first.y === last.y
+    ? (first.m === last.m ? `${first.y}년 ${first.m}월` : `${first.y}년 ${first.m}월 ~ ${last.m}월`)
+    : `${first.y}년 ${first.m}월 ~ ${last.y}년 ${last.m}월`;
+
+  const newer = document.getElementById('newer');
+  const older = document.getElementById('older');
+  newer.outerHTML = page > 1
+    ? `<a id="newer" href="${esc(hrefFor(page - 1, comp))}" title="최근 기간" aria-label="최근 기간">←</a>`
+    : '<span id="newer" class="off" aria-hidden="true">←</span>';
+  older.outerHTML = top - MONTHS >= oldest
+    ? `<a id="older" href="${esc(hrefFor(page + 1, comp))}" title="이전 기간" aria-label="이전 기간">→</a>`
+    : '<span id="older" class="off" aria-hidden="true">→</span>';
+
+  for (const btn of document.querySelectorAll('.more')) {
+    btn.addEventListener('click', () => {
+      for (const d of btn.parentElement.querySelectorAll('[data-more]')) d.hidden = false;
+      btn.remove();
+    });
+  }
+
+  /* RSS 나 다른 화면에서 #inc-… 로 들어오면 그 건을 펼쳐 보인다. */
+  if (location.hash) {
+    const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el && el.tagName === 'DETAILS') {
+      el.hidden = false;
+      el.open = true;
+      el.classList.add('hl');
+      el.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  document.getElementById('checked').textContent =
+    `마지막 점검 ${STATE.updatedAt ? fmtKst(STATE.updatedAt) : '—'}`;
+  document.getElementById('meta').textContent =
+    '점검은 에그호스팅 인프라 외부에서 수행됩니다'
+    + (STATE.startedAt ? ` · 측정 시작 ${STATE.startedAt}` : '');
+}
+
+function fillFilter() {
+  const sel = document.getElementById('compFilter');
+  const cur = currentFilter();
+  sel.innerHTML = '<option value="">모든 컴포넌트</option>'
+    + (STATE.components || []).map((c) =>
+      `<option value="${esc(c.id)}"${c.id === cur ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  /* 거르는 대상이 바뀌면 첫 기간부터 다시 본다. */
+  sel.onchange = () => { location.href = hrefFor(1, sel.value); };
+}
+
+/* ── 구독 패널 (다른 화면과 같은 동작) ── */
+const subBtn = document.getElementById('subBtn');
+const subPanel = document.getElementById('subPanel');
+subBtn.addEventListener('click', () => {
+  const open = subPanel.classList.toggle('open');
+  subBtn.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => {
+  if (subPanel.contains(e.target) || subBtn.contains(e.target)) return;
+  subPanel.classList.remove('open');
+  subBtn.setAttribute('aria-expanded', 'false');
+});
+document.getElementById('feedLink').href = new URL('../feed.xml', location.href).href;
+
+Promise.all([
+  fetch('../state.json', noStore)
+    .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }),
+  fetch('../incidents.json', noStore).then((r) => (r.ok ? r.json() : [])).catch(() => []),
+])
+  .then(([state, incidents]) => {
+    STATE = state;
+    INCIDENTS = Array.isArray(incidents) ? incidents : [];
+    fillFilter();
+    render();
+  })
+  .catch(() => {
+    document.getElementById('months').innerHTML = '<p class="cap">인시던트 기록을 불러오지 못했습니다.</p>';
+  });
+</script>
+</body>
+</html>
