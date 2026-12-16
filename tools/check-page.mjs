@@ -3,7 +3,7 @@
  *
  * <p>고친 것 셋을 본다.
  * <ol>
- *   <li>관리 콘솔 8/19·8/20 이 초록이고, 툴팁에 「보정됨」 과 이유가 뜬다</li>
+ *   <li>보정한 날이 초록이고, 툴팁에 「보정됨」 과 이유가 뜬다 (날짜는 tools/fixture.mjs 가 고른다)</li>
  *   <li>실패 원인이 사람 말로 나온다 (전에는 아무 데도 안 남았다)</li>
  *   <li>다 떴어도 느린 날은 노랑이다 (전에는 200 이라 초록이었다)</li>
  * </ol>
@@ -14,6 +14,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { open, sleep } from './cdp.mjs';
+import { correctionFixture, FIX_REASON } from './fixture.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs', import.meta.url));
 const PORT = 8899;
@@ -22,8 +23,15 @@ let serveFrom = DOCS;
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.json': 'application/json; charset=utf-8', '.xml': 'application/xml', '.png': 'image/png' };
 
+const FIX = correctionFixture(DOCS);
+
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(req.url.split('?')[0]);
+  if (rel === '/state.json' && serveFrom === DOCS) {
+    res.writeHead(200, { 'Content-Type': TYPES['.json'] });
+    res.end(FIX.body);
+    return;
+  }
   const file = path.join(serveFrom, rel === '/' ? 'index.html' : rel);
   fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404); res.end('no'); return; }
@@ -65,19 +73,17 @@ try {
     && causeStr.includes('HTTP 502 2회')
     && causeStr.includes('DNS 조회 실패 1회'), cause);
 
-  // ── 보정한 이틀
+  // ── 보정한 날 (어제를 실패로 만들고 관리 콘솔에만 보정을 건 사본, tools/fixture.mjs)
   const seg = (id, key) => "document.querySelector('.seg[data-comp=\"" + id + "\"][data-key=\"" + key + "\"]')";
-  for (const day of ['2026-08-19', '2026-08-20']) {
-    const cls = await b.evaluate('(' + seg('console', day) + '||{}).className||"없음"');
-    check('관리 콘솔 ' + day + ' 이 초록', /\bok\b/.test(String(cls)) && !/major|partial/.test(String(cls)), cls);
-  }
-  const tip = await b.evaluate("tipHtml('console','2026-08-19',(window.__st&&0)||{ok:4,total:4,fails:{'probe-404':4},slow:0},'2026-08-19')");
+  const cls = await b.evaluate('(' + seg('console', FIX.day) + '||{}).className||"없음"');
+  check('관리 콘솔 보정한 날이 초록', /\bok\b/.test(String(cls)) && !/major|partial/.test(String(cls)), FIX.day + ' ' + cls);
+  const tip = await b.evaluate('tipHtml(' + JSON.stringify(['console', FIX.day, FIX.state.daily.console[FIX.day], FIX.day]).slice(1, -1) + ')');
   check('툴팁에 보정 사실이 뜬다', /보정됨/.test(String(tip)), String(tip).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110));
-  check('보정 이유도 같이', /점검 주소 오류/.test(String(tip)), '');
+  check('보정 이유도 같이', String(tip).includes(FIX_REASON), '');
 
-  // ── 다른 컴포넌트의 같은 날은 안 건드렸나
-  const webCls = await b.evaluate('(' + seg('web', '2026-08-19') + '||{}).className||"없음"');
-  check('웹호스팅 8/19 는 그대로 초록', /\bok\b/.test(String(webCls)), webCls);
+  // ── 보정이 다른 컴포넌트의 같은 날로 번지지 않았나
+  const webCls = await b.evaluate('(' + seg('web', FIX.day) + '||{}).className||"없음"');
+  check('웹호스팅 같은 날은 초록이 아니다', !/\bok\b/.test(String(webCls)) && webCls !== '없음', webCls);
 
   // ── 지금 느리면 「느림」 으로 뜨는가 (느린 상태를 만든 사본으로 확인)
   const slowState = JSON.parse(fs.readFileSync(DOCS + '/state.json', 'utf8'));

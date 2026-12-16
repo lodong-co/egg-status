@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { open, sleep } from './cdp.mjs';
+import { correctionFixture } from './fixture.mjs';
 
 const DOCS = fileURLToPath(new URL('../docs', import.meta.url));
 const PORT = 8905;
@@ -21,8 +22,15 @@ const TYPES = {
   '.xml': 'application/xml', '.png': 'image/png',
 };
 
+const FIX = correctionFixture(DOCS);
+
 const server = http.createServer((req, res) => {
   const rel = decodeURIComponent(req.url.split('?')[0]);
+  if (rel === '/state.json') {
+    res.writeHead(200, { 'Content-Type': TYPES['.json'] });
+    res.end(FIX.body);
+    return;
+  }
   const file = path.join(DOCS, rel.endsWith('/') ? rel + 'index.html' : rel);
   fs.readFile(file, (err, buf) => {
     if (err) { res.writeHead(404); res.end('no'); return; }
@@ -114,13 +122,14 @@ try {
   })()`);
   check('미래 날짜는 칠하지 않는다', future === 0, future + '칸');
 
-  // ── 보정한 이틀은 여기서도 초록
-  for (const day of ['2026-08-19', '2026-08-20']) {
-    const cls = await b.evaluate(
-      "(document.querySelector('.day[data-comp=\"console\"][data-key=\"" + day + "\"]')||{}).className||'없음'",
-    );
-    check('관리 콘솔 ' + day + ' 초록', /\bok\b/.test(String(cls)) && !/major|partial/.test(String(cls)), cls);
-  }
+  // ── 보정한 날은 여기서도 초록, 보정 없는 웹호스팅 같은 날은 아니다 (tools/fixture.mjs)
+  const dayCls = (id) => b.evaluate(
+    "(document.querySelector('.day[data-comp=\"" + id + "\"][data-key=\"" + FIX.day + "\"]')||{}).className||'없음'",
+  );
+  const conCls = await dayCls('console');
+  check('관리 콘솔 보정한 날 초록', /\bok\b/.test(String(conCls)) && !/major|partial/.test(String(conCls)), FIX.day + ' ' + conCls);
+  const webCls = await dayCls('web');
+  check('웹호스팅 같은 날은 초록 아님', !/\bok\b/.test(String(webCls)) && webCls !== '없음', webCls);
 
   // ── 판정이 목록 화면과 같은가 (grade 가 한 벌인지)
   const same = await b.evaluate(
@@ -132,11 +141,11 @@ try {
 
   // ── 툴팁
   await b.evaluate(`(function(){
-    var d=document.querySelector('.day[data-comp="console"][data-key="2026-08-19"]');
+    var d=document.querySelector('.day[data-comp="console"][data-key="${FIX.day}"]');
     d.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));return true;})()`);
   await sleep(300);
   const tip = await b.evaluate("document.getElementById('tip').textContent");
-  check('칸에 올리면 툴팁이 뜬다', /2026년 8월 19일/.test(String(tip)), String(tip).replace(/\s+/g, ' ').slice(0, 80));
+  check('칸에 올리면 툴팁이 뜬다', String(tip).includes(`${Number(FIX.day.slice(5, 7))}월 ${Number(FIX.day.slice(8, 10))}일`), String(tip).replace(/\s+/g, ' ').slice(0, 80));
   check('보정 사실도 툴팁에', /보정됨/.test(String(tip)), '');
 
   // ── 되돌아가는 길
