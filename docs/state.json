@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "startedAt": "2026-08-19",
-  "updatedAt": "2026-12-22T10:46:57.599Z",
+  "updatedAt": "2026-12-22T17:28:42.299Z",
   "components": [
     {
       "id": "console",
@@ -9,7 +9,7 @@
       "desc": "대시보드 · API",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 685,
+      "latencyMs": 890,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -26,7 +26,7 @@
       "desc": "웹호스팅 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 741,
+      "latencyMs": 1388,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -43,7 +43,7 @@
       "desc": "클라우드 VM 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 998,
+      "latencyMs": 1338,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -60,7 +60,7 @@
       "desc": "도메인 등록 · DNS",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 951,
+      "latencyMs": 1556,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -77,7 +77,7 @@
       "desc": "LD PASS · 소셜 · 아이디",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 1001,
+      "latencyMs": 1475,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -91,13 +91,6 @@
   ],
   "daily": {
     "console": {
-      "2026-09-24": {
-        "ok": 306,
-        "total": 306,
-        "slow": 0,
-        "confirmed": 0,
-        "fails": {}
-      },
       "2026-09-25": {
         "ok": 306,
         "total": 306,
@@ -722,16 +715,16 @@
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      }
-    },
-    "web": {
-      "2026-09-24": {
-        "ok": 306,
-        "total": 306,
+      },
+      "2026-12-23": {
+        "ok": 1,
+        "total": 1,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      },
+      }
+    },
+    "web": {
       "2026-09-25": {
         "ok": 306,
         "total": 306,
@@ -1354,16 +1347,16 @@
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      }
-    },
-    "cloud": {
-      "2026-09-24": {
-        "ok": 306,
-        "total": 306,
+      },
+      "2026-12-23": {
+        "ok": 1,
+        "total": 1,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      },
+      }
+    },
+    "cloud": {
       "2026-09-25": {
         "ok": 306,
         "total": 306,
@@ -1988,16 +1981,16 @@
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      }
-    },
-    "domain": {
-      "2026-09-24": {
-        "ok": 306,
-        "total": 306,
+      },
+      "2026-12-23": {
+        "ok": 1,
+        "total": 1,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      },
+      }
+    },
+    "domain": {
       "2026-09-25": {
         "ok": 306,
         "total": 306,
@@ -2628,16 +2621,16 @@
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      }
-    },
-    "login": {
-      "2026-09-24": {
-        "ok": 306,
-        "total": 306,
+      },
+      "2026-12-23": {
+        "ok": 1,
+        "total": 1,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
-      },
+      }
+    },
+    "login": {
       "2026-09-25": {
         "ok": 306,
         "total": 306,
@@ -3265,6 +3258,13 @@
       "2026-12-22": {
         "ok": 153,
         "total": 153,
+        "slow": 0,
+        "confirmed": 0,
+        "fails": {}
+      },
+      "2026-12-23": {
+        "ok": 1,
+        "total": 1,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
