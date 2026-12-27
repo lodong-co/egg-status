@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "startedAt": "2026-08-19",
-  "updatedAt": "2026-12-27T09:10:36.806Z",
+  "updatedAt": "2026-12-27T09:11:36.863Z",
   "components": [
     {
       "id": "console",
@@ -9,7 +9,7 @@
       "desc": "대시보드 · API",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 602,
+      "latencyMs": 630,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -26,7 +26,7 @@
       "desc": "웹호스팅 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 675,
+      "latencyMs": 1250,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -43,7 +43,7 @@
       "desc": "클라우드 VM 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 1281,
+      "latencyMs": 945,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -58,18 +58,18 @@
       "id": "domain",
       "name": "도메인",
       "desc": "도메인 등록 · DNS",
-      "up": false,
-      "statusCode": null,
-      "latencyMs": 3191,
+      "up": true,
+      "statusCode": 200,
+      "latencyMs": 1163,
       "slow": false,
       "unmeasured": false,
-      "reason": "network",
-      "error": "fetch failed",
-      "downStreak": 1,
-      "downSince": "2026-12-27T09:10:36.806Z",
+      "reason": null,
+      "error": null,
+      "downStreak": 0,
+      "downSince": null,
       "firstOkAt": "2026-08-25T23:25:28.831Z",
       "slowMs": 4000,
-      "changedAt": "2026-12-27T09:10:36.806Z"
+      "changedAt": "2026-12-27T09:11:36.863Z"
     },
     {
       "id": "login",
@@ -77,7 +77,7 @@
       "desc": "LD PASS · 소셜 · 아이디",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 1376,
+      "latencyMs": 1284,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -717,8 +717,8 @@
         "fails": {}
       },
       "2026-12-27": {
-        "ok": 187,
-        "total": 187,
+        "ok": 188,
+        "total": 188,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -1349,8 +1349,8 @@
         "fails": {}
       },
       "2026-12-27": {
-        "ok": 187,
-        "total": 187,
+        "ok": 188,
+        "total": 188,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -1983,8 +1983,8 @@
         "fails": {}
       },
       "2026-12-27": {
-        "ok": 187,
-        "total": 187,
+        "ok": 188,
+        "total": 188,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -2623,8 +2623,8 @@
         "fails": {}
       },
       "2026-12-27": {
-        "ok": 186,
-        "total": 187,
+        "ok": 187,
+        "total": 188,
         "slow": 0,
         "confirmed": 0,
         "fails": {
@@ -3265,8 +3265,8 @@
         "fails": {}
       },
       "2026-12-27": {
-        "ok": 187,
-        "total": 187,
+        "ok": 188,
+        "total": 188,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
