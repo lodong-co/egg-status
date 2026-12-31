@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "startedAt": "2026-08-19",
-  "updatedAt": "2026-12-30T23:49:46.964Z",
+  "updatedAt": "2026-12-31T00:00:47.454Z",
   "components": [
     {
       "id": "console",
@@ -9,7 +9,7 @@
       "desc": "대시보드 · API",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 608,
+      "latencyMs": 435,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -26,7 +26,7 @@
       "desc": "웹호스팅 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 672,
+      "latencyMs": 514,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -43,7 +43,7 @@
       "desc": "클라우드 VM 플랫폼",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 851,
+      "latencyMs": 775,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -60,7 +60,7 @@
       "desc": "도메인 등록 · DNS",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 934,
+      "latencyMs": 674,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -77,7 +77,7 @@
       "desc": "LD PASS · 소셜 · 아이디",
       "up": true,
       "statusCode": 200,
-      "latencyMs": 921,
+      "latencyMs": 716,
       "slow": false,
       "unmeasured": false,
       "reason": null,
@@ -717,8 +717,8 @@
         "fails": {}
       },
       "2026-12-31": {
-        "ok": 74,
-        "total": 74,
+        "ok": 85,
+        "total": 85,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -1349,8 +1349,8 @@
         "fails": {}
       },
       "2026-12-31": {
-        "ok": 74,
-        "total": 74,
+        "ok": 85,
+        "total": 85,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -1983,8 +1983,8 @@
         "fails": {}
       },
       "2026-12-31": {
-        "ok": 74,
-        "total": 74,
+        "ok": 85,
+        "total": 85,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -2623,8 +2623,8 @@
         "fails": {}
       },
       "2026-12-31": {
-        "ok": 74,
-        "total": 74,
+        "ok": 85,
+        "total": 85,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
@@ -3261,8 +3261,8 @@
         "fails": {}
       },
       "2026-12-31": {
-        "ok": 74,
-        "total": 74,
+        "ok": 85,
+        "total": 85,
         "slow": 0,
         "confirmed": 0,
         "fails": {}
